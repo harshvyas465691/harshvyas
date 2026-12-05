@@ -9,7 +9,7 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
- vector<int>v;
+ 
 class Solution {
 public:
 void preorder(TreeNode* root ,vector<int> &v){
