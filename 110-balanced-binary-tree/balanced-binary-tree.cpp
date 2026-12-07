@@ -6,37 +6,23 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
- * right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
 class Solution {
 public:
-    int height(TreeNode* root) {
-        if(root == nullptr)return 0;
-     
-        int l = height(root->left);
-        int r = height(root->right);
-        return 1 + max(l, r);
-    }
+int cheak(TreeNode* root){
+    if(!root)return 0;
+    int lh = cheak(root->left);if(lh==-1)return-1;
+   int  rh = cheak(root->right);if(rh==-1)return -1;
+    if(abs(lh-rh)>1)return -1;
+    return max(lh,rh)+1;
+
+}
     bool isBalanced(TreeNode* root) {
-        if (!root)
-            return true;
-        queue<TreeNode*> q;
-        
-        q.push(root);
-        while (!q.empty()) {
-            int lvl = q.size();
-        
-                TreeNode* node = q.front();
-                q.pop();
-                int r = height(node->right);
-                int l = height(node->left);
-                if(l-r>1 || l-r<-1)return false;
-                 if (node->left)  q.push(node->left);   
-                if (node->right) q.push(node->right);
-            
-        }
-        return true;
+        if(!root)return true;
+      int ans= cheak(root);
+      if(ans ==-1)return false;
+      return true;
     }
 };
